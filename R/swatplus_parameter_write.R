@@ -225,7 +225,7 @@ read_unit_conditions <- function(project_path, parameter) {
 #' @keywords internal
 #'
 get_tbl_column <- function(file, col_i) {
-  suppressWarnings(read_table2(file, skip = 1,
+  suppressWarnings(read_table(file, skip = 1, # 9/3/2026 change to read_table, read_table2 depreciated
               col_types = cols(id = col_double(),
                                .default = col_character()))) %>%
     .[[col_i]]
