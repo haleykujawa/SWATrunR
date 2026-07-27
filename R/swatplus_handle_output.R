@@ -112,7 +112,7 @@ read_output_i <- function(output_i, col_names_i, thread_path, date_cols) {
 
       warning(
         "Output file", output_i$file_full[1],
-        " contains ", length(col_names),
+        " contains ", length(col_names_i),
         " header names but only ", ncol(data_i),
         " data columns. Dropping trailing header names: ",
         paste(
