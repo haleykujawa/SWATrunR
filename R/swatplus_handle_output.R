@@ -124,7 +124,7 @@ read_output_i <- function(output_i, col_names_i, thread_path, date_cols) {
         col_names_i <- col_names_i[seq_len(ncol(data_i))]
     }
 
-data_i 
+data_i %>%
   set_names(col_names_i) %>%
   select(all_of(c(date_cols, "unit", output_i$variable))) %>%
   filter(unit %in% unique(unlist(output_i$unit)))
