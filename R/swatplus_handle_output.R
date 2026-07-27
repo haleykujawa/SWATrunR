@@ -116,7 +116,7 @@ read_output_i <- function(output_i, col_names_i, thread_path, date_cols) {
         " header names but only ", ncol(data_i),
         " data columns. Dropping trailing header names: ",
         paste(
-          col_names_i[ncol(data_i) + 1:length(col_names_i)],
+          col_names_i[(ncol(data_i) + 1):length(col_names_i)],
           collapse = ", "
           )     
         )
