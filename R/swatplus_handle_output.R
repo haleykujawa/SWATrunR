@@ -102,12 +102,33 @@ read_swatplus_output <- function(output, thread_path, add_date, revision) {
 #' @keywords internal
 #'
 read_output_i <- function(output_i, col_names_i, thread_path, date_cols) {
-  fread(thread_path%//%output_i$file_full[1], skip = 3) %>%
-    as_tibble(.) %>%
-    .[,1:length(col_names_i)] %>%
-    set_names(col_names_i) %>%
-    select(., all_of(c(date_cols, 'unit', output_i$variable))) %>%
-    filter(unit %in% (output_i$unit %>% unlist(.) %>% unique(.)))
+
+
+  data_i <- fread(thread_path%//%output_i$file_full[1], skip = 3, header = FALSE) %>%
+    as_tibble(.)
+
+ 
+    if (length(col_names_i) > ncol(data_i)){
+
+      warning(
+        "Output file", output_i$file_full[1],
+        " contains ", length(col_names),
+        " header names but only ", ncol(data_i),
+        " data columns. Dropping trailing header names: ",
+        paste(
+          col_names_i[ncol(data_i) + 1:length(col_names_i)],
+          collapse = ", "
+          )     
+        )
+
+        col_names_i <- col_names_i[seq_len(ncol(data_i))]
+    }
+
+data_i 
+  set_names(col_names_i) %>%
+  select(all_of(c(date_cols, "unit", output_i$variable))) %>%
+  filter(unit %in% unique(unlist(output_i$unit)))
+  
 }
 
 #' Read basin yield output tables.
