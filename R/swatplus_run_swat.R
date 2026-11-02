@@ -263,7 +263,7 @@ run_swatplus <- function(project_path, output, parameter = NULL,
         save_error_log(save_path, model_output, parameter, run_index, i_run)
         # update_run_log(save_path, run_index[i_run], 'time_out')
       }
-    } else if(nchar(msg$stderr) == 0) {
+    } else if(msg$status == 0) {
       model_output <- read_swatplus_output(output, thread_path, add_date, revision)
 
       if(!is.null(save_path)) {
